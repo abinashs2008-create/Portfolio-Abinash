@@ -4,14 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Abinash Selvam | AI & ML Student Portfolio</title>
+  <title>Abinash Selvam | Applied &amp; Agentic AI Engineer · MLOps</title>
 
   <meta name="description"
-    content="Portfolio of Abinash Selvam, a B.E. Computer Science and Engineering student specializing in AI and ML.">
+    content="Portfolio of Abinash Selvam (B.E. CSE - AI &amp; ML, GCT Coimbatore '29). Shipping leak-free ML inference APIs, hybrid RAG eval services, automated quant engines, and fault-tolerant AI pipelines.">
+  <meta name="theme-color" content="#0b1120">
+
+  <link rel="canonical" href="https://abinashs2008-create.github.io/Portfolio-Abinash/">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23263247' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='700' fill='%2360a5fa'%3EAS%3C/text%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abinash Selvam">
+  <meta property="og:title" content="Abinash Selvam | Applied &amp; Agentic AI Engineer · MLOps">
+  <meta property="og:description"
+    content="B.E. CSE (AI &amp; ML) at GCT Coimbatore (Class of 2029). Shipping leak-free ML services, hybrid RAG eval harnesses, quantitative macro engines, and fault-tolerant AI pipelines.">
+  <meta property="og:url" content="https://abinashs2008-create.github.io/Portfolio-Abinash/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Abinash Selvam | Applied &amp; Agentic AI Engineer · MLOps">
+  <meta name="twitter:description"
+    content="Applied &amp; Agentic AI Engineer · MLOps — ML inference APIs, hybrid RAG &amp; evals, automated quant pipelines, and resilient AI systems.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
 
@@ -38,13 +54,15 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: "Inter", sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       line-height: 1.7;
+      overflow-x: clip;
     }
 
     a {
@@ -52,10 +70,19 @@
       text-decoration: none;
     }
 
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
     .container {
       width: min(92%, var(--max-width));
       margin: auto;
     }
+
+    /* NAVIGATION */
 
     nav {
       position: sticky;
@@ -71,13 +98,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
     }
 
     .logo {
-      font-family: "Space Grotesk", sans-serif;
+      font-family: "Space Grotesk", system-ui, sans-serif;
       font-size: 1.3rem;
       font-weight: 700;
       color: white;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
     }
 
     .logo span {
@@ -88,47 +118,87 @@
       display: flex;
       gap: 1.5rem;
       list-style: none;
+      align-items: center;
     }
 
     .nav-links a {
       color: var(--muted);
       font-size: 0.9rem;
-      transition: 0.3s;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
       color: var(--primary);
     }
 
-    .hero {
-      min-height: 620px;
-      display: flex;
+    .nav-toggle {
+      display: none;
       align-items: center;
-      padding: 90px 0 70px;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-toggle .icon-close {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-menu {
+      display: none;
+    }
+
+    .nav-toggle[aria-expanded="true"] .icon-close {
+      display: block;
+    }
+
+    /* SPLIT 2-COLUMN HERO */
+
+    .hero {
+      padding: 64px 0 68px;
       background:
         radial-gradient(
-          circle at 80% 20%,
+          circle at 82% 20%,
           rgba(96, 165, 250, 0.14),
-          transparent 30%
+          transparent 38%
         );
     }
 
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
     .hero-content {
-      max-width: 800px;
+      min-width: 0;
     }
 
     .hello {
       color: var(--primary);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
     }
 
     .hero h1 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: clamp(2.7rem, 7vw, 5rem);
-      line-height: 1.1;
-      margin-bottom: 1.3rem;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(2.55rem, 5.4vw, 4.35rem);
+      line-height: 1.08;
+      margin-bottom: 1rem;
     }
 
     .hero h1 span {
@@ -136,36 +206,47 @@
     }
 
     .hero-role {
-      font-size: 1.25rem;
-      color: var(--muted);
-      margin-bottom: 1.3rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
     }
 
     .hero-description {
-      max-width: 680px;
+      max-width: 560px;
       color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 2rem;
+      font-size: 0.98rem;
+      margin-bottom: 1.85rem;
     }
 
     .buttons {
       display: flex;
-      gap: 1rem;
+      gap: 0.8rem;
       flex-wrap: wrap;
     }
 
     .btn {
-      display: inline-block;
-      padding: 0.75rem 1.3rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.9rem;
-      transition: 0.3s;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-sm {
+      padding: 0.52rem 0.9rem;
+      font-size: 0.8rem;
+      border-radius: 7px;
     }
 
     .btn-primary {
       background: var(--primary);
       color: #07101f;
+      border: 1px solid transparent;
     }
 
     .btn-primary:hover {
@@ -175,21 +256,227 @@
 
     .btn-outline {
       border: 1px solid var(--border);
+      background: rgba(17, 24, 39, 0.55);
       color: var(--text);
     }
 
     .btn-outline:hover {
       border-color: var(--primary);
       color: var(--primary);
+      transform: translateY(-2px);
     }
 
+    /* DEDICATED 3D STAGE CARD */
+
+    .hero-stage {
+      position: relative;
+      height: 430px;
+      min-width: 0;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(
+          circle at 50% 48%,
+          rgba(96, 165, 250, 0.14),
+          rgba(167, 139, 250, 0.08) 44%,
+          rgba(17, 24, 39, 0.94) 86%
+        );
+      box-shadow: 0 24px 60px rgba(3, 7, 18, 0.52);
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    .hero-stage-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      pointer-events: none;
+    }
+
+    .stage-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: rgba(11, 17, 32, 0.68);
+      border: 1px solid rgba(38, 50, 71, 0.85);
+      border-radius: 999px;
+      padding: 0.28rem 0.65rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .scene-toggle {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.82);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scene-toggle:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(23, 32, 51, 0.94);
+    }
+
+    .scene-toggle:disabled {
+      opacity: 0.72;
+      cursor: default;
+    }
+
+    .toggle-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+    }
+
+    .scene-toggle[data-state="off"] .toggle-dot,
+    .scene-toggle[data-state="unavailable"] .toggle-dot {
+      background: var(--muted);
+      box-shadow: none;
+    }
+
+    .hero-3d-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      touch-action: pan-y;
+    }
+
+    .hero-3d-layer[hidden] {
+      display: none;
+    }
+
+    .hero-3d-layer canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .hero-fallback-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .hero-stage.is-fallback .hero-fallback-svg {
+      opacity: 1;
+    }
+
+    .hero-tooltips {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .system-node-pill {
+      pointer-events: auto;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.36);
+      background: rgba(11, 17, 32, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(3, 7, 18, 0.45);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .system-node-pill:hover,
+    .system-node-pill.is-hovered,
+    .system-node-pill:focus-visible {
+      transform: translate(-50%, -50%) scale(1.07);
+      border-color: var(--secondary);
+      background: rgba(23, 32, 51, 0.96);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+    }
+
+    .node-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-blue {
+      background: var(--primary);
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.9);
+    }
+
+    .dot-cyan {
+      background: var(--secondary);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.9);
+    }
+
+    .dot-violet {
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(167, 139, 250, 0.9);
+    }
+
+    .dot-green {
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+    }
+
+    .stage-hint {
+      position: absolute;
+      left: 1rem;
+      bottom: 0.75rem;
+      z-index: 4;
+      pointer-events: none;
+      font-size: 0.72rem;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+
+    /* SECTIONS */
+
     section {
-      padding: 80px 0;
+      padding: 76px 0;
       scroll-margin-top: 70px;
     }
 
     .section-heading {
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
     }
 
     .section-label {
@@ -202,20 +489,24 @@
     }
 
     .section-heading h2 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 2rem;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(1.6rem, 3.2vw, 2rem);
+      line-height: 1.25;
     }
 
     .section-heading p {
       color: var(--muted);
       margin-top: 0.5rem;
-      max-width: 650px;
+      max-width: 660px;
+      font-size: 0.96rem;
     }
 
     .about-text {
-      max-width: 800px;
+      max-width: 780px;
       color: var(--muted);
       font-size: 1rem;
+      display: grid;
+      gap: 1.1rem;
     }
 
     .highlight {
@@ -223,18 +514,156 @@
       font-weight: 600;
     }
 
+    /* PROJECTS: 3 FLAGSHIP + 2 PRIVATE BALANCED GRID */
+
+    .projects-flagship {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+      align-items: stretch;
+    }
+
+    .projects-private {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .project {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .project.is-highlighted {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.38), 0 18px 42px rgba(56, 189, 248, 0.16);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-number {
+      color: var(--primary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-public {
+      background: rgba(96, 165, 250, 0.12);
+      color: var(--primary);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+    }
+
+    .badge-live {
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--success);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+    }
+
+    .badge-private {
+      background: rgba(167, 139, 250, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .project h3 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.18rem;
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+      overflow-wrap: break-word;
+    }
+
+    .project-tech {
+      color: var(--accent);
+      font-size: 0.79rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+
+    .project p {
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .project ul {
+      margin: 0.85rem 0 0 1.1rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .private-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.44rem 0.78rem;
+      border-radius: 7px;
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    /* SKILLS */
+
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
     }
 
     .skill-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 1.4rem;
+      padding: 1.5rem;
       border-radius: 12px;
-      transition: 0.3s;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
     .skill-card:hover {
@@ -243,65 +672,99 @@
     }
 
     .skill-card h3 {
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.08rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
     }
 
     .skill-card p {
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.87rem;
+      margin-bottom: 1rem;
     }
 
-    /* PROJECTS */
+    .pill-list {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
 
-    .projects {
+    .pill {
+      padding: 0.28rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card-light);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 500;
+    }
+
+    /* CREDENTIALS */
+
+    .credentials-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.3rem;
-      align-items: stretch;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
     }
 
-    .project {
+    .credential-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.6rem;
-      transition: 0.3s;
+      padding: 1.45rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .project:hover {
+    .credential-card:hover {
       transform: translateY(-4px);
       border-color: var(--primary);
     }
 
-    .project-number {
+    .credential-issuer {
       color: var(--primary);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
     }
 
-    .project h3 {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 1.25rem;
-      margin: 0.4rem 0;
+    .credential-card h3 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
     }
 
-    .project-tech {
-      color: var(--accent);
-      font-size: 0.8rem;
-      margin-bottom: 0.7rem;
-    }
-
-    .project p {
+    .credential-card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.86rem;
+      margin-bottom: 1rem;
     }
 
-    .project ul {
-      margin: 0.8rem 0 0 1.2rem;
-      color: var(--muted);
-      font-size: 0.88rem;
+    .status {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--success);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
+
+    .status-progress {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--secondary);
+    }
+
+    /* EDUCATION */
 
     .timeline {
       border-left: 2px solid var(--border);
@@ -310,7 +773,7 @@
 
     .timeline-item {
       position: relative;
-      margin-bottom: 2rem;
+      margin-bottom: 0.5rem;
     }
 
     .timeline-item::before {
@@ -320,95 +783,28 @@
       height: 10px;
       border-radius: 50%;
       background: var(--primary);
-      left: -1.9rem;
-      top: 7px;
+      left: -1.87rem;
+      top: 8px;
     }
 
     .timeline-item h3 {
-      font-size: 1.05rem;
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.1rem;
     }
 
     .timeline-item .institution {
       color: var(--primary);
-      font-size: 0.9rem;
-      margin: 0.2rem 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin: 0.25rem 0;
     }
 
     .timeline-item p {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
-    .learning-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-    }
-
-    .learning-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.4rem;
-    }
-
-    .learning-card h3 {
-      font-size: 1rem;
-    }
-
-    .learning-card p {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 0.4rem;
-    }
-
-    .status {
-      display: inline-block;
-      margin-top: 0.8rem;
-      padding: 0.25rem 0.65rem;
-      border-radius: 20px;
-      background: rgba(74, 222, 128, 0.1);
-      color: var(--success);
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .achievement-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.8rem;
-    }
-
-    .achievement {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 1rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    .achievement::before {
-      content: "✓";
-      color: var(--success);
-      font-weight: bold;
-      margin-right: 0.5rem;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-    }
-
-    .tag {
-      padding: 0.5rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 30px;
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
+    /* CONTACT */
 
     .contact-box {
       background: linear-gradient(
@@ -424,64 +820,139 @@
     .contact-box p {
       color: var(--muted);
       margin-bottom: 1.5rem;
+      max-width: 650px;
     }
 
     .contact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .contact-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       padding: 0.7rem 1.2rem;
       border: 1px solid var(--border);
       border-radius: 8px;
+      background: rgba(11, 17, 32, 0.45);
       color: var(--text);
-      font-size: 0.85rem;
-      transition: 0.3s;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
 
     .contact-link:hover {
       border-color: var(--primary);
       color: var(--primary);
+      transform: translateY(-2px);
     }
+
+    /* FOOTER */
 
     footer {
       border-top: 1px solid var(--border);
       padding: 2rem 0;
       text-align: center;
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.82rem;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 960px) {
+      .projects-flagship,
+      .skills-grid,
+      .credentials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        padding: 44px 0 48px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+      }
+
+      .hero-stage {
+        height: 320px;
+      }
+
+      .system-node-pill {
+        font-size: 0.72rem;
+        padding: 0.34rem 0.64rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
       .nav-links {
         display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding: 0.75rem 4% 1.15rem;
+        background: rgba(11, 17, 32, 0.98);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
       }
 
-      .hero {
-        min-height: auto;
-        padding: 80px 0 60px;
+      .nav-links.open {
+        display: flex;
       }
 
-      section {
-        padding: 60px 0;
+      .nav-links a {
+        display: block;
+        padding: 0.72rem 0.6rem;
+        border-radius: 8px;
+        font-size: 0.95rem;
       }
 
-      .skills-grid,
-      .learning-grid,
-      .achievement-list,
-      .projects {
+      .nav-links a:hover {
+        background: var(--card);
+      }
+
+      .projects-private {
         grid-template-columns: 1fr;
       }
 
+      section {
+        padding: 58px 0;
+      }
+
       .hero h1 {
-        font-size: 3rem;
+        font-size: clamp(2.25rem, 10.5vw, 3rem);
       }
 
       .hero-role {
         font-size: 1.05rem;
+      }
+
+      .contact-box {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .project,
+      .skill-card,
+      .credential-card,
+      .btn,
+      .system-node-pill {
+        transition: none;
       }
     }
   </style>
@@ -491,20 +962,31 @@
 
   <!-- NAVIGATION -->
 
-  <nav>
+  <nav aria-label="Primary">
     <div class="container nav-container">
 
       <a href="#home" class="logo">
         ABINASH <span>S</span>
       </a>
-      
 
-      <ul class="nav-links">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+        <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul id="primary-nav" class="nav-links">
         <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#education">Education</a></li>
-        <li><a href="#achievements">Achievements</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -514,27 +996,34 @@
   <!-- HERO -->
 
   <header class="hero" id="home">
-    <div class="container">
+    <div class="container hero-grid">
+
       <div class="hero-content">
 
-        <div class="hello">HELLO, I'M</div>
+        <div class="hello">B.E. CSE (AI &amp; ML) · GCT COIMBATORE ’29</div>
 
         <h1>Abinash <span>Selvam</span></h1>
 
         <div class="hero-role">
-          B.E. CSE (AI & ML) Student
+          Applied &amp; Agentic AI Engineer · MLOps
         </div>
 
         <p class="hero-description">
-          A Computer Science student interested in Artificial
-          Intelligence, Machine Learning, software development
-          and practical technology projects. I enjoy learning
-          new technologies and turning ideas into working applications.
+          Shipping production-style ML inference services, hybrid RAG &amp; eval harnesses,
+          automated quantitative macro engines, and fault-tolerant AI pipelines backed by
+          strict schema contracts, non-root containers, and CI gates.
         </p>
 
         <div class="buttons">
           <a href="#projects" class="btn btn-primary">
-            View My Projects
+            View Projects
+          </a>
+
+          <a href="https://github.com/abinashs2008-create" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            GitHub
           </a>
 
           <a href="#contact" class="btn btn-outline">
@@ -543,6 +1032,113 @@
         </div>
 
       </div>
+
+      <!-- INTERACTIVE 3D / SVG NEURAL CONSTELLATION STAGE -->
+
+      <div id="hero-stage" class="hero-stage is-fallback" aria-label="Interactive Neural Constellation">
+        <div class="hero-stage-bar">
+          <span class="stage-label">Neural Constellation</span>
+          <button type="button" id="scene-toggle" class="scene-toggle" aria-pressed="true" data-state="on">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            <span class="toggle-label">3D: On</span>
+          </button>
+        </div>
+
+        <svg id="hero-fallback-svg" class="hero-fallback-svg" viewBox="0 0 460 410" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="nodeGlowBlue" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#60a5fa" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="nodeGlowViolet" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- Ambient manifold glow -->
+          <circle cx="230" cy="205" r="155" fill="url(#nodeGlowBlue)" opacity="0.28" />
+          <circle cx="155" cy="275" r="120" fill="url(#nodeGlowViolet)" opacity="0.22" />
+
+          <!-- Constellation connecting edges -->
+          <g stroke-width="1.25" stroke-opacity="0.34" fill="none">
+            <line x1="120" y1="123" x2="232" y2="178" stroke="#60a5fa" />
+            <line x1="336" y1="115" x2="232" y2="178" stroke="#38bdf8" />
+            <line x1="129" y1="299" x2="232" y2="178" stroke="#a78bfa" />
+            <line x1="331" y1="295" x2="232" y2="178" stroke="#4ade80" />
+            <line x1="120" y1="123" x2="336" y2="115" stroke="#60a5fa" stroke-opacity="0.22" />
+            <line x1="120" y1="123" x2="129" y2="299" stroke="#a78bfa" stroke-opacity="0.22" />
+            <line x1="336" y1="115" x2="331" y2="295" stroke="#38bdf8" stroke-opacity="0.22" />
+            <line x1="129" y1="299" x2="331" y2="295" stroke="#a78bfa" stroke-opacity="0.22" />
+            <line x1="120" y1="123" x2="195" y2="95" stroke="#60a5fa" stroke-opacity="0.25" />
+            <line x1="195" y1="95" x2="336" y2="115" stroke="#38bdf8" stroke-opacity="0.25" />
+            <line x1="88" y1="212" x2="120" y2="123" stroke="#60a5fa" stroke-opacity="0.2" />
+            <line x1="88" y1="212" x2="129" y2="299" stroke="#a78bfa" stroke-opacity="0.2" />
+            <line x1="372" y1="204" x2="336" y2="115" stroke="#38bdf8" stroke-opacity="0.2" />
+            <line x1="372" y1="204" x2="331" y2="295" stroke="#4ade80" stroke-opacity="0.2" />
+            <line x1="232" y1="255" x2="129" y2="299" stroke="#a78bfa" stroke-opacity="0.24" />
+            <line x1="232" y1="255" x2="331" y2="295" stroke="#4ade80" stroke-opacity="0.24" />
+          </g>
+
+          <!-- Ambient embedding points -->
+          <g fill="#60a5fa" opacity="0.65">
+            <circle cx="232" cy="178" r="4" fill="#38bdf8" />
+            <circle cx="195" cy="95" r="2.8" />
+            <circle cx="275" cy="148" r="2.6" fill="#a78bfa" />
+            <circle cx="176" cy="215" r="2.6" fill="#38bdf8" />
+            <circle cx="232" cy="255" r="3" fill="#a78bfa" />
+            <circle cx="88" cy="212" r="2.6" />
+            <circle cx="372" cy="204" r="2.6" fill="#38bdf8" />
+            <circle cx="290" cy="242" r="2.4" />
+            <circle cx="164" cy="154" r="2.2" fill="#a78bfa" />
+            <circle cx="258" cy="316" r="2.3" />
+            <circle cx="198" cy="330" r="2.2" fill="#a78bfa" />
+            <circle cx="294" cy="84" r="2.2" fill="#38bdf8" />
+          </g>
+
+          <!-- Highlighted system node halos aligned with fallback pins -->
+          <g fill="none">
+            <circle cx="120" cy="123" r="20" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle cx="120" cy="123" r="6" fill="#60a5fa" />
+
+            <circle cx="336" cy="115" r="20" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle cx="336" cy="115" r="6" fill="#38bdf8" />
+
+            <circle cx="129" cy="299" r="20" stroke="#a78bfa" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle cx="129" cy="299" r="6" fill="#a78bfa" />
+
+            <circle cx="331" cy="295" r="20" stroke="#4ade80" stroke-opacity="0.35" stroke-width="1.5" />
+            <circle cx="331" cy="295" r="6" fill="#4ade80" />
+          </g>
+        </svg>
+
+        <div id="hero-3d-layer" class="hero-3d-layer" aria-hidden="true" hidden></div>
+
+        <div id="hero-tooltips" class="hero-tooltips">
+          <button type="button" class="system-node-pill" data-node-id="ml-pipeline" data-target="project-ml-fastapi" style="left: 26%; top: 30%;" aria-label="Jump to ml-fastapi-pipeline project">
+            <span class="node-dot dot-blue" aria-hidden="true"></span>
+            <span class="node-name">ML Pipeline</span>
+          </button>
+
+          <button type="button" class="system-node-pill" data-node-id="nifty-regime" data-target="project-nifty-regime" style="left: 73%; top: 28%;" aria-label="Jump to nifty-regime-engine project">
+            <span class="node-dot dot-cyan" aria-hidden="true"></span>
+            <span class="node-name">Nifty Regime</span>
+          </button>
+
+          <button type="button" class="system-node-pill" data-node-id="rag-evals" data-target="project-rag-eval" style="left: 28%; top: 73%;" aria-label="Jump to rag-eval-service project">
+            <span class="node-dot dot-violet" aria-hidden="true"></span>
+            <span class="node-name">RAG &amp; Evals</span>
+          </button>
+
+          <button type="button" class="system-node-pill" data-node-id="ai-automation" data-target="project-doc-pipeline" style="left: 72%; top: 72%;" aria-label="Jump to AI Documentary Pipeline architecture">
+            <span class="node-dot dot-green" aria-hidden="true"></span>
+            <span class="node-name">AI Automation</span>
+          </button>
+        </div>
+
+        <div class="stage-hint">Click any node to inspect system</div>
+      </div>
+
     </div>
   </header>
 
@@ -552,28 +1148,226 @@
     <div class="container">
 
       <div class="section-heading">
-        <div class="section-label">About Me</div>
-        <h2>Building skills through practical projects</h2>
+        <div class="section-label">About</div>
+        <h2>Engineering reliable AI systems from model to CI</h2>
       </div>
 
-      <p class="about-text">
-        I'm <span class="highlight">Abinash Selvam</span>, a
-        B.E. Computer Science and Engineering student specializing
-        in Artificial Intelligence and Machine Learning.
+      <div class="about-text">
+        <p>
+          I'm <span class="highlight">Abinash Selvam</span>, a Computer Science and Engineering undergraduate
+          specializing in Artificial Intelligence &amp; Machine Learning at
+          <span class="highlight">Government College of Technology (GCT), Coimbatore</span> (Class of 2029),
+          targeting <span class="highlight">Applied / Agentic AI Engineer</span> and <span class="highlight">MLOps</span> roles.
+        </p>
+        <p>
+          My work focuses on turning models and autonomous workflows into dependable software systems:
+          leak-free scikit-learn and FastAPI microservices packaged in non-root Docker containers,
+          hybrid RAG retrieval services gated by automated offline evaluation harnesses,
+          scheduled quantitative macro-regime pipelines delivering daily pre-market telemetry, and
+          fault-tolerant automation workflows guarded by circuit breakers and deterministic test suites.
+        </p>
+      </div>
 
-        <br><br>
+    </div>
+  </section>
 
-        I am interested in Python programming, Artificial Intelligence,
-        Machine Learning, data structures, application development,
-        web development and game development.
+  <!-- PROJECTS -->
 
-        <br><br>
+  <section id="projects">
+    <div class="container">
 
-        I enjoy learning new technologies, solving programming
-        problems and turning ideas into practical projects. My goal
-        is to strengthen my technical foundation and build useful,
-        real-world applications.
-      </p>
+      <div class="section-heading">
+        <div class="section-label">Projects</div>
+        <h2>Shipped Systems &amp; Architectures</h2>
+        <p>
+          Production-style ML &amp; RAG inference APIs, automated quantitative macro engines, and fault-tolerant AI automation pipelines.
+        </p>
+      </div>
+
+      <!-- 3 FLAGSHIP PUBLIC REPOS -->
+
+      <div class="projects-flagship">
+
+        <!-- PROJECT 01 -->
+
+        <article id="project-ml-fastapi" class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT 01</span>
+            <span class="project-badge badge-public">Open Source</span>
+          </div>
+
+          <h3>ml-fastapi-pipeline</h3>
+
+          <div class="project-tech">
+            Python • scikit-learn • FastAPI • Pydantic v2 • Docker • pytest CI
+          </div>
+
+          <p>
+            End-to-end tabular ML inference service built to eliminate training-serving skew
+            and enforce strict runtime validation from preprocessing through containerization.
+          </p>
+
+          <ul>
+            <li>Leak-free scikit-learn <code>ColumnTransformer</code> pipeline bundled cleanly with trained estimators.</li>
+            <li>Typed FastAPI prediction endpoints validated via strict Pydantic v2 request/response schemas.</li>
+            <li>Hardened non-root Docker container build verified by automated <code>pytest</code> CI checks.</li>
+          </ul>
+
+          <div class="project-footer">
+            <a href="https://github.com/abinashs2008-create/ml-fastapi-pipeline" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Repo
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 02 -->
+
+        <article id="project-nifty-regime" class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT 02</span>
+            <span class="project-badge badge-live">Live System</span>
+          </div>
+
+          <h3>nifty-regime-engine</h3>
+
+          <div class="project-tech">
+            Python • 4-State GMM • Quant Macro • GitHub Actions • GitHub Pages
+          </div>
+
+          <p>
+            Automated Nifty 50 quantitative macroeconomic regime detection engine publishing
+            pre-market classifications to a responsive live dashboard.
+          </p>
+
+          <ul>
+            <li>4-state Gaussian Mixture Model (GMM) classifying Nifty 50 volatility and macro trend regimes.</li>
+            <li>Scheduled daily automated execution at 8:45 AM IST prior to Indian market open.</li>
+            <li>Mobile-first GitHub Pages dashboard presenting updated regime signals and state telemetry.</li>
+          </ul>
+
+          <div class="project-footer">
+            <a href="https://github.com/abinashs2008-create/nifty-regime-engine" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Repo
+            </a>
+
+            <a href="https://abinashs2008-create.github.io/nifty-regime-engine/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Live Dashboard
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 -->
+
+        <article id="project-rag-eval" class="project">
+          <div class="project-top">
+            <span class="project-number">PROJECT 03</span>
+            <span class="project-badge badge-public">Open Source</span>
+          </div>
+
+          <h3>rag-eval-service</h3>
+
+          <div class="project-tech">
+            Python • FastAPI • Hybrid BM25 + TF-IDF RRF • Guardrails • Docker • Eval CI
+          </div>
+
+          <p>
+            Hybrid retrieval and automated evaluation service pairing lexical-dense rank fusion
+            with prompt-injection defenses and strict CI quality gates.
+          </p>
+
+          <ul>
+            <li>Hybrid BM25 + TF-IDF Reciprocal Rank Fusion (RRF) retrieval with prompt-injection &amp; citation guardrails.</li>
+            <li>Automated offline eval harness scoring Recall@3, MRR, and Abstention with a <code>--min-score</code> CI gate.</li>
+            <li>FastAPI inference endpoints packaged in a hardened non-root Docker container.</li>
+          </ul>
+
+          <div class="project-footer">
+            <a href="https://github.com/abinashs2008-create/rag-eval-service" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub Repo
+            </a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 2 PRIVATE AUTOMATION ARCHITECTURES -->
+
+      <div class="projects-private">
+
+        <!-- SYSTEM 04 -->
+
+        <article id="project-doc-pipeline" class="project">
+          <div class="project-top">
+            <span class="project-number">SYSTEM 04</span>
+            <span class="project-badge badge-private">Private Repo / Architecture</span>
+          </div>
+
+          <h3>End-to-End Pure-AI YouTube Documentary Pipeline</h3>
+
+          <div class="project-tech">
+            Gemini API • FFmpeg • Python • Circuit Breakers • CI Dry-Run
+          </div>
+
+          <p>
+            Fault-tolerant automated documentary assembly pipeline generating narrative, visuals,
+            and synchronized video output under strict reliability guards.
+          </p>
+
+          <ul>
+            <li>Gemini-driven script generation, scene structuring, and multi-stage media synthesis.</li>
+            <li>Deterministic FFmpeg audio/video synchronization across narrated timeline segments.</li>
+            <li>Circuit-breaker isolation for upstream API faults and zero-cost CI dry-run verification.</li>
+          </ul>
+
+          <div class="project-footer">
+            <span class="private-note">Architecture Summary · Private Repository</span>
+          </div>
+        </article>
+
+        <!-- SYSTEM 05 -->
+
+        <article id="project-ipo-screener" class="project">
+          <div class="project-top">
+            <span class="project-number">SYSTEM 05</span>
+            <span class="project-badge badge-private">Private Repo / Architecture</span>
+          </div>
+
+          <h3>Automated IPO Screener &amp; Swing Filter</h3>
+
+          <div class="project-tech">
+            Google Apps Script • JavaScript • NSE Emerge SME • node --test
+          </div>
+
+          <p>
+            Scheduled Indian IPO screening and swing-filtering automation engineered for upstream
+            feed resilience and deterministic regression testing.
+          </p>
+
+          <ul>
+            <li>Google Apps Script workflow with automated NSE Emerge SME fallback data ingestion.</li>
+            <li>Rule-based swing screening filters for IPO listing momentum and liquidity triage.</li>
+            <li>Validated by a 22-test zero-dependency <code>node --test</code> suite covering parsing and fallbacks.</li>
+          </ul>
+
+          <div class="project-footer">
+            <span class="private-note">Architecture Summary · Private Repository</span>
+          </div>
+        </article>
+
+      </div>
 
     </div>
   </section>
@@ -585,133 +1379,104 @@
 
       <div class="section-heading">
         <div class="section-label">Technical Skills</div>
-        <h2>What I work with</h2>
+        <h2>Engineering Stack</h2>
+        <p>Focused across applied modeling, hybrid RAG &amp; evaluations, production ML delivery, and fault-tolerant automation.</p>
       </div>
 
       <div class="skills-grid">
 
         <div class="skill-card">
-          <h3>Python Programming</h3>
+          <h3>ML &amp; AI Engineering</h3>
           <p>
-            Academic programming, problem solving and
-            application development.
+            Leak-free feature pipelines, hybrid retrieval &amp; LLM eval harnesses, probabilistic regime modeling, and Gemini orchestration.
           </p>
+          <div class="pill-list">
+            <span class="pill">Hybrid RAG</span>
+            <span class="pill">BM25 / RRF</span>
+            <span class="pill">LLM Evals &amp; Guardrails</span>
+            <span class="pill">scikit-learn</span>
+            <span class="pill">ColumnTransformer</span>
+            <span class="pill">4-State GMM</span>
+            <span class="pill">Gemini API</span>
+          </div>
         </div>
 
         <div class="skill-card">
-          <h3>Java</h3>
+          <h3>Backend &amp; MLOps</h3>
           <p>
-            Strengthening Java fundamentals and
-            object-oriented programming.
+            Typed inference services, schema contracts, hardened container builds, and automated CI test suites.
           </p>
+          <div class="pill-list">
+            <span class="pill">Python</span>
+            <span class="pill">FastAPI</span>
+            <span class="pill">Pydantic v2</span>
+            <span class="pill">Non-Root Docker</span>
+            <span class="pill">pytest CI</span>
+            <span class="pill">GitHub Actions</span>
+          </div>
         </div>
 
         <div class="skill-card">
-          <h3>Data Structures</h3>
+          <h3>Automation &amp; Data</h3>
           <p>
-            Learning fundamental data structures and
-            algorithmic problem solving.
+            Scheduled pre-market pipelines, resilient scrapers, deterministic A/V synthesis, and core CS foundations.
           </p>
-        </div>
-
-        <div class="skill-card">
-          <h3>Artificial Intelligence & ML</h3>
-          <p>
-            Learning AI and Machine Learning concepts
-            and their applications.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <h3>Application Development</h3>
-          <p>
-            Developing practical applications using programming
-            and visual development tools.
-          </p>
-        </div>
-
-        <div class="skill-card">
-          <h3>Web Development</h3>
-          <p>
-            Building project websites and maintaining
-            a professional online portfolio.
-          </p>
+          <div class="pill-list">
+            <span class="pill">Google Apps Script</span>
+            <span class="pill">FFmpeg A/V Sync</span>
+            <span class="pill">Circuit Breakers</span>
+            <span class="pill">node --test</span>
+            <span class="pill">Java &amp; DSA</span>
+          </div>
         </div>
 
       </div>
     </div>
   </section>
 
-  <!-- PROJECTS -->
+  <!-- CREDENTIALS -->
 
-  <section id="projects">
+  <section id="credentials">
     <div class="container">
 
       <div class="section-heading">
-        <div class="section-label">Projects</div>
-        <h2>My Projects</h2>
-
+        <div class="section-label">Credentials</div>
+        <h2>Verified Learning &amp; Coursework</h2>
         <p>
-          Practical projects focused on interactive game
-          development and website design.
+          Cloud AI, real-time analytics, security foundations, and university systems coursework.
         </p>
       </div>
 
-      <div class="projects">
+      <div class="credentials-grid">
 
-        <!-- PROJECT 01 -->
-
-        <div class="project">
-
-          <div class="project-number">PROJECT 01</div>
-
-          <h3>Rock Paper Scissors Game</h3>
-
-          <div class="project-tech">
-            MIT App Inventor • Game Development • Visual Programming
-          </div>
-
+        <div class="credential-card">
+          <div class="credential-issuer">Microsoft Learn</div>
+          <h3>Azure AI Agents &amp; Fabric Real-Time Intelligence</h3>
           <p>
-            An interactive Rock Paper Scissors game developed
-            using MIT App Inventor. Players choose Rock, Paper
-            or Scissors, and the computer generates a choice.
-            The game compares both choices and displays the result.
+            Building AI applications and agents on Azure, implementing Real-Time Intelligence
+            with Microsoft Fabric, AI fluency, and Copilot developer workflows.
           </p>
-
-          <ul>
-            <li>Designed an interactive game interface.</li>
-            <li>Implemented Rock, Paper and Scissors game rules.</li>
-            <li>Used random computer choices.</li>
-            <li>Displayed the result of each round.</li>
-          </ul>
-
+          <span class="status">COMPLETED</span>
         </div>
 
-        <!-- PROJECT 02 -->
-
-        <div class="project">
-
-          <div class="project-number">PROJECT 02</div>
-
-          <h3>Rock Paper Scissors Game Website</h3>
-
-          <div class="project-tech">
-            HTML • CSS • JavaScript • Web Development
-          </div>
-
+        <div class="credential-card">
+          <div class="credential-issuer">Microsoft Learn</div>
+          <h3>Security &amp; Compliance Fundamentals</h3>
           <p>
-            A website created to present the Rock Paper Scissors
-            game project, its features, rules and working process
-            in a clear and organized layout.
+            Deploying and operating Microsoft Security Copilot alongside core cybersecurity,
+            compliance, identity, and Microsoft security solution principles.
           </p>
+          <span class="status">COMPLETED</span>
+        </div>
 
-          <ul>
-            <li>Designed a clean and user-friendly website.</li>
-            <li>Presented the game's features and rules.</li>
-            <li>Explained the game's working process.</li>
-            <li>Organized project information in a professional layout.</li>
-          </ul>
-
+        <div class="credential-card">
+          <div class="credential-issuer">NPTEL · IIT Coursework</div>
+          <h3>NPTEL Java Programming</h3>
+          <p>
+            Object-oriented design, core Java language fundamentals, collections, and
+            structured application engineering alongside B.E. studies.
+          </p>
+          <span class="status status-progress">IN PROGRESS</span>
         </div>
 
       </div>
@@ -725,16 +1490,14 @@
 
       <div class="section-heading">
         <div class="section-label">Education</div>
-        <h2>Academic Journey</h2>
+        <h2>Academic Foundation</h2>
       </div>
 
       <div class="timeline">
 
         <div class="timeline-item">
-
           <h3>
-            B.E. Computer Science and Engineering —
-            Artificial Intelligence & Machine Learning
+            B.E. Computer Science and Engineering — Artificial Intelligence &amp; Machine Learning
           </h3>
 
           <div class="institution">
@@ -742,141 +1505,11 @@
           </div>
 
           <p>
-            Currently pursuing undergraduate studies.
+            Class of 2029 · Undergraduate coursework in algorithms, machine learning systems, and software engineering.
           </p>
-
         </div>
 
       </div>
-    </div>
-  </section>
-
-  <!-- CURRENTLY LEARNING -->
-
-  <section id="learning">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="section-label">Currently Learning</div>
-        <h2>Growing my technical foundation</h2>
-      </div>
-
-      <div class="learning-grid">
-
-        <div class="learning-card">
-          <h3>Java Programming — NPTEL</h3>
-
-          <p>
-            Strengthening object-oriented programming,
-            Java fundamentals and application-development concepts.
-          </p>
-
-          <span class="status">CURRENTLY LEARNING</span>
-        </div>
-
-        <div class="learning-card">
-          <h3>Python Programming</h3>
-
-          <p>
-            Practicing Python programming through academic
-            coursework and practical programming exercises.
-          </p>
-
-          <span class="status">ONGOING</span>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ACHIEVEMENTS -->
-
-  <section id="achievements">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="section-label">Achievements</div>
-        <h2>Microsoft Learn</h2>
-
-        <p>
-          Microsoft Learn modules and assessments covering
-          AI, cybersecurity, Microsoft Fabric and Copilot.
-        </p>
-      </div>
-
-      <div class="achievement-list">
-
-        <div class="achievement">
-          Implement Real-Time Intelligence with Microsoft Fabric
-        </div>
-
-        <div class="achievement">
-          Get started with AI applications and agents on Azure
-        </div>
-
-        <div class="achievement">
-          Deploy and operate Microsoft Security Copilot
-        </div>
-
-        <div class="achievement">
-          Describe the concepts of cybersecurity
-        </div>
-
-        <div class="achievement">
-          Introduction to Microsoft security solutions
-        </div>
-
-        <div class="achievement">
-          Introduction to security, compliance, and identity concepts
-        </div>
-
-        <div class="achievement">
-          Work smarter with AI
-        </div>
-
-        <div class="achievement">
-          Transform ideas into action with Copilot Chat
-        </div>
-
-        <div class="achievement">
-          AI Fluency
-        </div>
-
-        <div class="achievement">
-          Microsoft 365: Copilot Chat Explorer
-        </div>
-
-        <div class="achievement">
-          Code: Without Barriers — Work smarter with AI using Microsoft Copilot
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- INTERESTS -->
-
-  <section id="interests">
-    <div class="container">
-
-      <div class="section-heading">
-        <div class="section-label">Interests</div>
-        <h2>Areas I'm exploring</h2>
-      </div>
-
-      <div class="tags">
-        <span class="tag">Artificial Intelligence</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Python</span>
-        <span class="tag">Java</span>
-        <span class="tag">Data Structures</span>
-        <span class="tag">Software Development</span>
-        <span class="tag">Application Development</span>
-        <span class="tag">Game Development</span>
-        <span class="tag">Web Development</span>
-        <span class="tag">AI-Based Solutions</span>
-      </div>
-
     </div>
   </section>
 
@@ -893,18 +1526,24 @@
       <div class="contact-box">
 
         <p>
-          I'm interested in learning, collaborating on projects
-          and exploring opportunities related to software
-          development, Artificial Intelligence and Machine Learning.
+          Open to Applied AI, Agentic AI, and MLOps internships, engineering collaborations,
+          and discussions around production ML services, RAG evals, and automated data systems.
         </p>
 
         <div class="contact-links">
           <a href="mailto:abinash.s2008@gmail.com" class="contact-link">
-            ✉ Email
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            abinash.s2008@gmail.com
           </a>
 
           <a href="https://github.com/abinashs2008-create" target="_blank" rel="noopener noreferrer" class="contact-link">
-            GitHub
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            github.com/abinashs2008-create
           </a>
         </div>
 
@@ -916,9 +1555,53 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 Abinash Selvam. Built with HTML and CSS.</p>
+      <p>&copy; 2026 Abinash Selvam · Built with semantic HTML, CSS &amp; Three.js ESM.</p>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById("nav-toggle");
+      const menu = document.getElementById("primary-nav");
+      if (!toggle || !menu) return;
+
+      function setMenuOpen(open) {
+        menu.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+
+      toggle.addEventListener("click", function () {
+        setMenuOpen(!menu.classList.contains("open"));
+      });
+
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setMenuOpen(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.classList.contains("open")) {
+          setMenuOpen(false);
+          toggle.focus();
+        }
+      });
+
+      document.addEventListener("click", function (event) {
+        if (menu.classList.contains("open") && !event.target.closest("nav")) {
+          setMenuOpen(false);
+        }
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth > 768 && menu.classList.contains("open")) {
+          setMenuOpen(false);
+        }
+      });
+    })();
+  </script>
+
+  <script type="module" src="./scene3d.js"></script>
 
 </body>
 </html>
